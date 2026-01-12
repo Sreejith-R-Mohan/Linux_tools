@@ -1,0 +1,38 @@
+#! /usr/bin/python
+
+import argparse
+import psutil
+
+
+parser = argparse.ArgumentParser(description="To Calculate some CPU stuffs")
+
+parser.add_argument("-n","--numcpu",dest="numcpu", default=False, action="store_true", help="Print the number of cores in the CPU")
+
+parser.add_argument("-c","--cpu",dest="cpu", default=False, action="store_true", help="Print the CPU percentage")
+
+parser.add_argument("-l","--load",dest="load",action="store_true", default=False, help="Print the load average")
+
+parser.add_argument("-s","--stream",dest="stream", action="store_true", default=False, help="Continuously stream the values")
+
+
+
+
+(options) = parser.parse_args()
+
+
+try:
+    if options.numcpu:
+        print("Number of CPU's : ",psutil.cpu_count())
+    if options.cpu == True:
+        if options.stream == True:
+            while True:
+                print("\r Cpu Percentage",psutil.cpu_percent(1),"%",end=" "),
+        else:
+            print("CPU percentage: ",psutil.cpu_percent())
+    if options.load == True:
+        if options.stream == True:
+            while True:
+                print("\rLoad Average: ", psutil.getloadavg(), end="  "),
+        print(psutil.getloadavg())
+except KeyboardInterrupt:
+    pass
