@@ -1,0 +1,13 @@
+#! /usr/bin/php
+
+<?php
+
+print("MD5 Tool\n");
+// print_r($argv);
+
+
+if(count($argv)!=2){
+    die("Usage: md5php \"<string>\"\n");
+}
+
+print(md5($argv[1]));
